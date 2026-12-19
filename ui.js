@@ -15,10 +15,12 @@
       ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R,a0,a1);ctx.closePath();
       ctx.fillStyle=COLORS[i%COLORS.length];ctx.fill();
       ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
-      ctx.save();ctx.translate(cx,cy);ctx.rotate(a0+seg/2);
-      ctx.fillStyle='#fff';ctx.font='bold 22px "Segoe UI",Tahoma,Arial';ctx.textAlign='right';ctx.textBaseline='middle';
-      var t=list[i].length>16?list[i].slice(0,15)+'…':list[i];
-      ctx.fillText(t,R-18,0);ctx.restore();
+      var mid=a0+seg/2,tr=R*0.62;
+      var tx=cx+Math.cos(mid)*tr,ty=cy+Math.sin(mid)*tr;
+      ctx.fillStyle='#fff';ctx.font='bold 22px "Segoe UI",Tahoma,Arial';
+      ctx.textAlign='center';ctx.textBaseline='middle';
+      var t=list[i].length>14?list[i].slice(0,13)+'…':list[i];
+      ctx.fillText(t,tx,ty);
     }
     ctx.beginPath();ctx.arc(cx,cy,26,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();
     ctx.beginPath();ctx.moveTo(cx,20);ctx.lineTo(cx-16,52);ctx.lineTo(cx+16,52);ctx.closePath();
